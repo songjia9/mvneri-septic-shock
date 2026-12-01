@@ -47,7 +47,7 @@ corrected = revision / "V14_地标前协变量修正_20261128" / "results"
 prediction = revision / "B1-1_地标增量与简化轨迹对照_20261128" / "results"
 treatment = revision / "R1-M1_新版液体激素Cox" / "results"
 
-evidence = csvrows(package / "代码清单.csv")
+evidence = csvrows(package / "script_inventory.csv")
 for r in evidence:
     p = package / r["归档相对路径"]
     assert sha256(p.read_bytes()).hexdigest() == r["SHA256"], p
@@ -151,7 +151,7 @@ assert [(int(r["n"]),int(r["hospital_n"])) for r in hospitals]==[(609,41),(576,4
 print("Table S24: 41/40/39 hospitals and cohort counts matched.")
 
 s19 = {(r["model"],r["endpoint"],r["term"]): r for r in
-       csvrows(package / "12_参数字典与核验/07_eicu_firth_verified_estimates.csv")}
+       csvrows(package / "12_model_parameters_variable_dictionary_and_validation/07_eicu_firth_verified_estimates.csv")}
 s19_count = 0
 for r in table(18):
     if r[0] not in {"Model 1","Model 2","Model 3"}:
@@ -170,7 +170,7 @@ assert s19_count == len(s19) == 38
 print("Table S18: all 38 non-class rows match freshly reproduced Firth/Wald coefficients.")
 
 vif = {(r["endpoint"],r["model"],r["coefficient"]): r for r in
-       csvrows(package / "12_参数字典与核验/08_eicu_vif_verified_estimates.csv")}
+       csvrows(package / "12_model_parameters_variable_dictionary_and_validation/08_eicu_vif_verified_estimates.csv")}
 count = 0
 for r in table(20):
     if r[0] not in {"ICU mortality","Hospital mortality"}:
@@ -201,7 +201,7 @@ for r in table(15):
 assert count == 4
 print("Table S15B: classification quality and Layer 1-to-Layer 2 agreement match.")
 
-crosswalk=csvrows(package/"V16_图表与代码对应.csv")
+crosswalk=csvrows(package/"v16_figure_table_index.csv")
 assert len(crosswalk)==49
 for x in crosswalk:
     ident=x["现稿编号"]
