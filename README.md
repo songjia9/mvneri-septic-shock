@@ -15,7 +15,7 @@ This repository contains the analysis code for a multicenter retrospective study
 | 09–10 | Evaluate cohort selection, hospital clustering, external and clinical subgroups, and the robustness of the primary trajectories and mortality associations. | Fig. S8, Tables S2, S24–S30, and S32 |
 | 11–12 | Generate the figures and provide the variable dictionary, frozen model parameters, posterior assignment code, and verification scripts. | Main and supplementary figures, Table S15 |
 
-See the [script inventory](script_inventory.csv) for file-level descriptions and the [figure and table index](v16_figure_table_index.csv) for the exact V16 numbering.
+See the [script inventory](script_inventory.csv) for file-level descriptions and the [figure and table index](figure_table_index.csv) for the exact V16 numbering.
 
 ## Data and software
 

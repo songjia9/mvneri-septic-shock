@@ -201,7 +201,7 @@ for r in table(15):
 assert count == 4
 print("Table S15B: classification quality and Layer 1-to-Layer 2 agreement match.")
 
-crosswalk=csvrows(package/"v16_figure_table_index.csv")
+crosswalk=csvrows(package/"figure_table_index.csv")
 assert len(crosswalk)==49
 for x in crosswalk:
     ident=x["现稿编号"]
