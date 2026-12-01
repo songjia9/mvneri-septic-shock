@@ -1,0 +1,50 @@
+﻿现稿编号,现稿标题,代码分组,主要原始产物或归档脚本,现稿图件文件名
+Table 1,Baseline characteristics,04–05,Table_1_cohort_characteristics.csv；lactate_table1.csv,
+Table S1,Cohort assembly and sequential exclusions,01–03/05/09,三库分析分母.csv；source_exclusion_overlap.csv；HiRID_cohort_flow.csv,
+Table S2,"Source-to-trajectory and 24-h landmark selection bias profiles across MIMIC-IV, eICU-CRD, and HiRID, and MIMIC-IV eMAR subcohort comparison",09,source_selection_profiles.csv；MIMIC_eMAR_profiles.csv,
+Table S3,"Baseline and 24-h characteristics by mVNERi trajectory class in MIMIC-IV (n = 4,863)",04–05,Table_S1_statistics.csv（旧号，MIMIC）；lactate_tables1.csv,
+Table S4,Baseline and 24-h characteristics by mVNERi trajectory class in eICU-CRD (n = 609),04,Table_S2_statistics.csv（旧号，eICU）；observed_denominators.csv,
+Table S5,"Baseline and 24-h characteristics by mVNERi trajectory class in HiRID (n = 1,877 admissions)",04,Table_S3_statistics.csv（旧号，HiRID）；observed_denominators.csv,
+Table S6,"Fitting and selection diagnostics for 2- to 7-class LCMMs in MIMIC-IV (n = 4,863; 54,132 observed windows)",03,MIMIC-IV_2至7类模型比较.csv；新队列完整优化.csv,
+Table S7,Observed mVNERi by two-hour window in the development cohort,03/11,三库冻结曲线与逐窗观测覆盖.csv（MIMIC）；Figure_S2_observed_windows.csv,
+Table S8,"Unadjusted and multivariable-adjusted mortality associations across mVNERi trajectory classes in MIMIC-IV, eICU-CRD, and HiRID",05–06,V15_Figure_4_values.csv；Figure_S4_Cox_HR_values.csv；HiRID_mortality_by_class.csv；main_joint.csv,
+Table S9,"Non-class covariate coefficients from mortality regression models in MIMIC-IV (n = 4,540)",06,MIMIC_S6_full_covariates.csv,
+Table S10,"Variance inflation factors across imputed datasets in MIMIC-IV (n = 4,540)",06,MIMIC_S7_vif.csv,
+Table S11,Summary of scaled Schoenfeld proportional-hazards tests across imputed datasets in MIMIC-IV,06,main_ph.csv；Figure_S4_MIMIC_PH.csv,
+Table S12,Competing-risk subdistribution hazard ratios and Model 3 adjusted RMST differences in MIMIC-IV,06,adjusted_fine_gray.csv；adjusted_rmst.csv；MIMIC_RMTL_14d_adjusted_Model3.csv,
+Table S13,"24-h landmark incremental prognostic validity, full-landmark class effects, and formal pairwise C2-versus-C3 contrasts across MIMIC-IV, eICU-CRD, and HiRID",07,三库 *_LRT_D2.csv、*_OOF_increment.csv、*_adjusted_effects.csv,
+Table S14,Patient counts and outcomes for the organ-support pathways in Figure 5,04,Figure_5_support_patterns_by_class.csv；Figure_5_support_intensity_overall.csv,
+Table S15,"Frozen six-class LCMM parameters, local Layer 2 recalibration, and external classification quality",03/12,03_v16_frozen_layer2_parameters.csv；External_validation_classification_quality_Layer1_Layer2.csv,
+Table S16,Observed window mVNERi medians and frozen-model predictions by class in eICU-CRD (n = 609),03,三库冻结曲线与逐窗观测覆盖.csv（eICU）,
+Table S17,"Observed window mVNERi medians and frozen-model predictions by class in HiRID (n = 1,877 admissions)",03,三库冻结曲线与逐窗观测覆盖.csv（HiRID）,
+Table S18,Non-class covariate coefficients from Firth logistic mortality models in eICU-CRD,06/12,07_eicu_firth_verified_estimates.csv；eICU_Model3_trajectory_class_joint_Wald_D1.csv,
+Table S19,Cause-specific Cox regression coefficients for ICU and hospital mortality in eICU-CRD,06,Figure_S4_eICU_cox_all_coefficients.csv,
+Table S20,Variance inflation factors across imputed datasets in eICU-CRD,06/12,08_eicu_vif_verified_estimates.csv；基于正式 PMM 重算,
+Table S21,Summary of scaled Schoenfeld proportional-hazards tests across imputed datasets in eICU-CRD,06,Figure_S4_eICU_PH.csv,
+Table S22,Logistic regression coefficients for frozen trajectory classes across HiRID analytic cohorts,05–06,HiRID_S15_all_terms.csv（旧号）,
+Table S23,Complete-case logistic regression for ICU mortality across HiRID analytic cohorts,05–06,HiRID_S16_complete_case.csv（旧号）,
+Table S24,"eICU-CRD multicenter hospital distribution, mortality intraclass correlation coefficients, hospital-clustered regressions, and merged infection-site sensitivity",09,eICU_hospital_distribution.csv；eICU_outcome_ICC.csv；eICU_cluster_joint_tests.csv,
+Table S25,"HiRID inotrope, perioperative protamine-proxy, and on-treatment-only sensitivity analyses",09,HiRID_sensitivity_flow.csv；HiRID_sensitivity_shapes.csv；HiRID_sensitivity_adjusted_OR.csv,
+Table S26,Model fitting and classification diagnostics across sensitivity analyses in MIMIC-IV,10,Table_S21_classification_summary.csv（旧号）；有创 DAP／0.005 重拟 quality,
+Table S27,Class-specific posterior classification metrics across sensitivity analyses in MIMIC-IV,10,Table_S22_classification_by_class.csv（旧号）；两项新增 class_quality,
+Table S28,Class assignment agreement and adjusted Rand indices across sensitivity analyses in MIMIC-IV,10,Table_S23_classification_agreement.csv（旧号）；两项新增 transitions,
+Table S29,Targeted sensitivity analyses for invasive arterial DAP only (SA-10) and halved regularization constant +0.005 (SA-11) in MIMIC-IV,10,两项新增重拟；sensitivity_class_effects.csv 的 arterial/c005,
+Table S30,"Complete Models 1–3 mortality regression estimates for MIMIC-IV sensitivity analyses SA-4 through SA-9, SA-12, and strictly pre-Tv lactate (40 imputations)",05/10,sensitivity_all_terms.csv；sensitivity_D1.csv；strict40_vs_strict10.csv,
+Table S31,Head-to-head simplified six-class LCMM trajectory benchmarks and baseline non-cardiovascular SOFA component missingness sensitivity in MIMIC-IV,07,LCMM_agreement.csv；LCMM_nested_LRT.csv；LCMM_apparent_performance.csv；MIMIC_baseline_SOFA_sensitivity.csv,
+Table S32,MIMIC-IV subgroup analyses by historical infection source and initial ICU care unit,09,MIMIC_subgroup_class_effects.csv；MIMIC_subgroup_joint_tests.csv；MIMIC_unit_composition.csv,
+Table S33,Primary treatment-association analyses and treatment sensitivity analyses in the MIMIC-IV 24-h landmark cohort,08,治疗主结果，体重及氢化可的松结果；分段与三状态计算的临时归档,
+Fig. 1,"Study flow diagram of cohort selection in MIMIC-IV, eICU-CRD, and HiRID",01–03/11,plot_main_figures_1_4_6_base_layers.R,Figure_01_cohort_flow
+Fig. 2,Six 24-h mVNERi trajectory phenotypes identified by latent class mixed modeling in MIMIC-IV,03/11,plot_figure_2_curves_no_observed_points.R；typeset_final_figure_2_title.R,Figure_02_trajectories_support
+Fig. 3,"Post-landmark Kaplan–Meier survival curves stratified by mVNERi trajectory phenotype in MIMIC-IV. (A) ICU survival through day 14 (*n* = 4,540); (B) in-hospital survival through day 30 (*n* = 4,539)",06/11,plot_final_figure_3_km.R,Figure_03_landmark_survival
+Fig. 4,Forest plots of logistic regression odds ratios for ICU and in-hospital mortality,06/11,assemble_final_c4_regression_estimates.R；plot_main_figures_1_4_6_base_layers.R,Figure_04_logistic_forest
+Fig. 5,"Alluvial diagrams linking 24-h mVNERi trajectory phenotypes, first-24-h organ-support intensity, and ICU (A) or in-hospital (B) outcomes in MIMIC-IV",04/11,extract_analyze_organ_support_paths.R；typeset_final_figure_5_panels_and_titles.R,Figure_05_support_intensity
+Fig. 6,External validation of the six-class mVNERi trajectory model via parameter transport and local intercept recalibration in (A) eICU-CRD and (B) HiRID,03/11,fit_layer2_intercept_only.R；plot_main_figures_1_4_6_base_layers.R,Figure_06_external_validation
+Fig. S1,"Variable-specific and pre-imputation covariate missingness proportions in MIMIC-IV, eICU-CRD, and HiRID",04–05/11,plot_final_s1_missingness.R,S01.png
+Fig. S2,"Model fit, classification diagnostics, and class proportions for candidate 2- to 7-class LCMMs in MIMIC-IV (n = 4,863)",03/11,plot_supplement_figures_2_to_8_base_layers.R 的选模块；development_and_missingness 的输入导出,S02_AB.png；S02_C.png
+Fig. S3,"Predicted mVNERi trajectories on original and modeling scales and window observation counts in MIMIC-IV (n = 4,863)",03/11,extract_development_figure_inputs.R；Figure_2_S2_predictions.csv,S03.png
+Fig. S4,"Cause-specific Cox models, proportional-hazards diagnostics, RMST differences, and Aalen–Johansen competing-risk cumulative ICU mortality",06/11,Figure_S4_Cox_HR_values.csv；Figure_S4_MIMIC_PH.csv；adjusted_rmst.csv；plot_s4d_icu_competing_risk_aj.R,S04_A.png；S04_B.png；S04_C.png；S04_D.png
+Fig. S5,Class transition matrices between Layer 1 parameter transport and Layer 2 local recalibration in eICU-CRD and HiRID,03/11,plot_final_s6_transition_s8_mortality.R 的转移矩阵,S06.png
+Fig. S6,Mortality outcomes in the external validation cohorts,06/11,plot_survival_external_eicu_and_hirid.R,S07.png
+Fig. S7,Crude ICU and hospital mortality overall and by trajectory class,04/11,plot_final_s6_transition_s8_mortality.R 的粗死亡率,S08.png
+Fig. S8,Twelve sensitivity analyses of 24-h mVNERi trajectory phenotypes and mortality associations in MIMIC-IV,10/11,plot_supplement_s9_panels_a_to_f.R；plot_supplement_s9_panels_g_h.R,S09_A.png；S09_B.png；S09_C.png；S09_D.png；S09_E.png；S09_F.png；S09_G.png；S09_H.png
+Fig. S9,Exploratory first-24-h fluid and 48-h intravenous corticosteroid associations and treatment sensitivity analyses in MIMIC-IV,08/11,治疗 RCS 和森林图源；plot_supplement_figures_2_to_8_base_layers.R 的治疗块,S05_A.png；S05_B.png；S05_C.png；S05_D.png；S05_E.png；S05_F.png；S05_G.png

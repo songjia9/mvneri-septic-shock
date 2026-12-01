@@ -1,0 +1,44 @@
+﻿analysis_field,units_or_coding,MIMIC-IV v3.1,eICU-CRD v2.0,HiRID v1.1.1,derivation
+id,local ICU stay key,stay_id,patientunitstayid,patientid,Internal linkage only
+Tv,time,first qualifying vasopressor start,first qualifying vasopressor start,first qualifying vasopressor start,Hours and risk time are relative to this anchor
+invasive DAP,mmHg,chartevents.itemid 220051 or 225310,vitalPeriodic.systemicdiastolic,observations.variableid 120,Preferred in each paired hour
+cuff DAP,mmHg,chartevents.itemid 220180,vitalAperiodic.noninvasivediastolic,observations.variableid 620,Used if paired invasive observations absent
+heart_rate,beats/min,chartevents.itemid 220045,vitalPeriodic.heartrate,observations.variableid 200,Median over the relevant recording interval
+pressor channel,time and dose,"inputevents itemid, starttime, endtime, rate, rateuom, statusdescription","infusionDrug drugname, drugrate, infusionoffset; verified intakeOutput fallback","pharma_records pharmaid, infusionid, givenat, recordstatus, givendose, cumulativedose",Standardize to norepinephrine-equivalent rate and retain exposure evidence
+norepinephrine,μg/kg/min,d_items label norepinephrine,"norepinephrine, noradrenalin or levophed in drugname","pharmaid 1000656, 1000657",Multiply by 1
+epinephrine,μg/kg/min,d_items label epinephrine,epinephrine or adrenalin after norepinephrine rules,"pharmaid 1000649, 1000650",Multiply by 1
+dopamine,μg/kg/min,d_items label dopamine,drugname dopamine,not used,Divide by 100
+phenylephrine,μg/kg/min,d_items label phenylephrine,drugname phenylephrine,not used,Divide by 10
+metaraminol,μg/kg/min,d_items label metaraminol,not used,not used,Divide by 8
+vasopressin,U/min,d_items label vasopressin,drugname vasopressin,"pharmaid 112, 113",Multiply by 2.5
+angiotensin II,μg/kg/min,d_items label angiotensin,not used,not used,"Convert from ng/kg/min as needed, then multiply by 10"
+nee,µg/kg/min,Sum of integrals divided by union time of active infusions,Explicit positive rates carry forward ≤120 min; verified complete-hour I/O fallback (123/609),"Same-channel recorded administered amount, ≤60-min interval; valid weight closest to Tv",Only confirmed terminal off-treatment hours use zero; unverified gaps are missing.
+state,on/off/invalid,positive active infusion or explicit terminal Stopped/FinishedRunning,positive active infusion or documented stop; intake/output gaps are unknown,positive infusion or terminal zero/stop across observed channels,Stop followed by evidence of restart is not treated as confirmed off; exclude terminal withdrawal when observable
+hour,integer 0–23,relative to Tv,relative to Tv,relative to Tv,Floor of elapsed hours
+t,window number 1–12,derived,derived,derived,"t=floor(hour/2)+1; [2(t−1),2t) after Tv; centre=2t−1 h; LCMM z=(t−6.5)/5.5."
+mVNERi,continuous,derived,derived,derived,Hourly DAP / [(NEE+0.01) × heart rate]; window median of valid hourly values
+y,continuous,derived,derived,derived,log10(window mVNERi+0.1)
+trajectory_class,C1–C6,LCMM posterior,frozen Layer 1 posterior,frozen Layer 1 posterior,Maximum posterior in primary analyses
+age10,per 10 years,derived from cohort age,derived from age with database top-coding,derived from admission age,Age divided by 10
+gender,F or M,cohort gender,cohort gender,sex,Reference F
+sofa_non_cv,points,Five non-CV SOFA organ components,Five non-CV SOFA organ components,Five non-CV SOFA organ components,"Closest eligible rolling score in [Tv−24 h,Tv+1 h]; missing component scores contribute zero only if >=1 component is observed; otherwise total missing."
+baseline_lactate,mmol/L,labevents maximum in suspected infection ±24 h; bounded by Tv+24 h,"Maximum lactate in [T0−24 h,min(T0+24 h,Tv+24 h)]","Maximum in suspected infection ±24 h, bounded by Tv+24 h; arterial preferred, venous fallback",Prognostic Models 2–3; this field is different from 24-h peak lactate and treatment-model baseline lactate.
+map_mmhg,mmHg,archived baseline MAP,nearest qualifying MAP around Tv,archived baseline MAP,Divide by 10 for regression
+charlson,index,mapped diagnostic codes,verified cohort Charlson extract,unavailable,Used in Model 3 where available
+infection_site,categorical,Excluded from primary M3; separate landmark-culture sensitivity and legacy Recorded/Unknown subgroup,diagnosisstring; fallback apacheadmissiondx,unavailable,"eICU main M3 uses pulmonary as reference; diagnosis window [T0−48 h,min(T0+24 h,Tv+1 h)]. MIMIC culture sensitivity requires collection and result storage by landmark."
+fluid_balance_ml,"mL, signed","Charted ICU inputevents minus outputevents in [Tv−24 h,Tv)",unavailable,unavailable,Prognostic MIMIC Model 3; no recorded intake/output coded zero; documented spanning episodes are not prorated in this pre-Tv covariate; scaled per L.
+icu_time_days,days after landmark,ICU endpoint minus Tv+24 h,ICU endpoint minus Tv+24 h,unavailable for time-to-event analysis,Positive time in ICU landmark analyses
+icu_death,0/1,adjudicated ICU vital outcome,ICU unit-discharge status,known ICU disposition,HiRID approximate landmark additionally requires monitoring at or after Tv+24 h
+live ICU discharge,competing event,icu_death=0 in MIMIC-IV ICU landmark,not in supplied Fine–Gray analysis,not in supplied Fine–Gray analysis,MIMIC-IV competing event
+hospital death,0/1,adjudicated hospital outcome,hospital discharge status,unavailable,Separate binary and survival-valid denominators
+24-h fluid intake,L,"crystalloids, colloids, blood products and medication carriers",not analyzed,not analyzed,Tv+24 h or ICU admission+24 h if Tv preceded admission
+IV corticosteroids,time-varying,"eMAR administration of hydrocortisone, methylprednisolone or dexamethasone",not analyzed,not analyzed,Ascertainable first treatment by Tv+48 h with status maintained following initiation
+full_baseline_sofa,points,"Six-organ rolling SOFA closest to Tv within [Tv−24 h,Tv+1 h]",Not used for treatment models,Not used for treatment models,Treatment covariate; separate from non-CV SOFA and max full SOFA.
+full_sofa_max_24h,points,"Max six-organ rolling SOFA [Tv,Tv+24 h]","Max six-organ rolling SOFA [Tv,Tv+24 h]","Max six-organ rolling SOFA [Tv,Tv+24 h]",Descriptive Table 1.
+treatment_baseline_lactate,mmol/L,"Maximum lactate [Tv−6 h,Tv+6 h]",Not studied,Not studied,Log2 transformation for treatment models.
+fluid_total_24h,L,Crystalloid + colloid + blood products + carrier; excluding parenteral nutrition,Not studied,Not studied,Proportional interval overlap; 223 pre-ICU Tv patients use ICU admission +24 h and delayed Cox entry; 4.4 L cut.
+steroid_iv_td,0/1 time-varying,Verified positive eMAR IV hydrocortisone/methylprednisolone/dexamethasone <48 h and before ICU exit,Not studied,Not studied,C1+C5+C6 versus C2+C3+C4; pre-landmark starters enter exposed; post-landmark starters switch at actual administration.
+organ_support_intensity,integer 0–3,Any generalized ventilatory support + IV steroid prescription + CRRT during 24 h,Not studied,Not studied,"Prescription-based, distinct from verified eMAR exposure; used in Fig. 5 and Table S14."
+baseline_MAP,mmHg,Tv−24 h to +1 h,Tv−24 h to +1 h,Tv−24 h to +1 h,Prognostic Model 2–3; per 10 mmHg.
+T12_nee,µg/kg/min,Median NEEeff in 22–24 h,Median NEEeff in 22–24 h,Median NEEeff in 22–24 h,Landmark incremental analysis; 24-h drug state modeled separately.
+saps_ii_eicu,points,First ICU day,Author-provided first ICU 24 h export,Unavailable if not ascertained,Descriptive; no inclusion in V16 main prognosis Models 2–3.
